@@ -171,7 +171,7 @@ run = ['layout tiling', 'move-node-to-workspace 4']
 
 [[on-window-detected]]
 if.app-id = 'com.anthropic.claudefordesktop'
-run = 'layout tiling'
+run = ['layout tiling', 'move-node-to-workspace 4']
 
 [[on-window-detected]]
 if.app-id = 'net.whatsapp.WhatsApp'
@@ -179,15 +179,15 @@ run = ['layout tiling', 'move-node-to-workspace 5', 'layout --workspace 5 --root
 
 [[on-window-detected]]
 if.app-id = 'com.spotify.client'
-run = 'layout tiling'
+run = ['layout tiling', 'move-node-to-workspace 5', 'layout --workspace 5 --root h_accordion']
 
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome.app.agimnkijcaahngcdmfeangaknmldooml'
-run = 'layout tiling'
+run = ['layout tiling', 'move-node-to-workspace 5', 'layout --workspace 5 --root h_accordion']
 
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome.app.fmgjjmmmlfnkbppncabfkddbjimcfncm'
-run = 'layout tiling'
+run = ['layout tiling', 'move-node-to-workspace 5', 'layout --workspace 5 --root h_accordion']
 
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
