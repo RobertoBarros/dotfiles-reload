@@ -46,7 +46,15 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": true,
   },
-  "[ruby]": {},
+  "[ruby]": {
+    "editor.defaultFormatter": "rubocop.vscode-rubocop",
+    "editor.formatOnSave": true,
+  },
+
+  // ===== RuboCop =====
+  "rubocop.mode": "enableUnconditionally", // Usa Bundler quando o projeto tem rubocop, ou faz fallback para o rubocop global do mise
+  "rubocop.bundleCommandPath": "${userHome}/.local/share/mise/shims/bundle", // Usa shim do mise para respeitar a versão Ruby do projeto
+  "rubocop.commandPath": "${userHome}/.local/share/mise/shims/rubocop", // Usa shim do mise em arquivos avulsos ou projetos sem rubocop no Gemfile
 
   // ===== RubyLSP =====
   "rubyLsp.enabledFeatures": {
@@ -59,7 +67,7 @@
     "documentLink": true, // Suporte a links contextuais
     "documentSymbols": true, // Mostra classes/métodos em árvore
     "foldingRanges": true, // Suporte a folding inteligente
-    "formatting": true, // Formata o código Ruby
+    "formatting": false, // Formatação delegada ao rubocop.vscode-rubocop
     "hover": true, // Mostra doc ao passar o mouse
     "inlayHint": true, // Dicas de tipos, parâmetros etc. inline
     "onTypeFormatting": true, // Formatação automática enquanto digita
@@ -68,6 +76,8 @@
     "signatureHelp": true, // Mostra parâmetros de métodos/funções
     "workspaceSymbol": true, // Busca símbolos no projeto inteiro
   }, // Ativa todas as features úteis do LSP para Ruby
+  "rubyLsp.formatter": "none", // Evita conflito com rubocop.vscode-rubocop
+  "rubyLsp.linters": [], // Evita diagnósticos duplicados com rubocop.vscode-rubocop
   "rubyLsp.rubyVersionManager": {
     "identifier": "mise", // Usa mise para gerenciar versões Ruby
   },
