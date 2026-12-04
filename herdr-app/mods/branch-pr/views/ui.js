@@ -3,7 +3,7 @@
 // callbacks out. Components return ordinary elements, so callers can chain.
 import { div, svg } from "gpui-kit";
 import { h_flex, v_flex, Popover, Input, Textarea, TextView } from "gpui-base";
-import { theme, settings } from "herdr";
+import { theme, settings, props } from "herdr";
 
 // Plain px: Herdr scales a mod's sizes by zoom itself.
 export const TEXT = { badge: 10, caption: 11, small: 12, tab: 12.8, body: 13 };
@@ -19,26 +19,34 @@ export const codeFont = () => settings().font_family ?? "JetBrains Mono";
 export const Icon = (name, size = 14) =>
   svg(`mods/branch-pr/icons/${name}.svg`).size(size).flex_none();
 
+const isBare = () => props()?.bare === true;
+
 // A sidebar panel's frame.
 export function Panel({ id }) {
   const t = theme();
+  const bare = isBare();
   return v_flex()
     .id(id)
     .size_full()
     .min_w(0)
     .min_h(0)
     .overflow_hidden()
-    .bg(t.background)
     .text_color(t.foreground)
     .text_size(TEXT.body)
-    .rounded(10)
-    .border_1()
-    .border_color(t.border);
+    .when(!bare, (el) => el.bg(t.background).rounded(10).border_1().border_color(t.border));
 }
 
 export function PanelHeader() {
   const t = theme();
-  return h_flex().h(42).flex_none().px(14).gap(8).items_center().border_b(1).border_color(t.border);
+  const bare = isBare();
+  return h_flex()
+    .h(bare ? 32 : 42)
+    .flex_none()
+    .px(14)
+    .gap(8)
+    .items_center()
+    .when(bare, (el) => el.text_size(12.5))
+    .when(!bare, (el) => el.border_b(1).border_color(t.border));
 }
 
 function Badge(text) {
@@ -69,7 +77,7 @@ export function HeaderTab({
   const t = theme();
   return h_flex()
     .id(id)
-    .h(29)
+    .h(isBare() ? 26 : 29)
     .flex_none()
     .px(10)
     .gap(7)

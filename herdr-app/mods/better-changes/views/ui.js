@@ -3,7 +3,7 @@
 // Herdr commands. Components return ordinary elements, so callers can chain.
 import { div, image, svg } from "gpui-kit";
 import { h_flex, v_flex, Popover, Textarea } from "gpui-base";
-import { theme, settings } from "herdr";
+import { theme, settings, props } from "herdr";
 import { fileIcon, isLight } from "../file-icons.js";
 
 // Plain px: Herdr scales a mod's sizes by zoom itself.
@@ -61,30 +61,34 @@ export function Chevron(open) {
     .child(Icon(open ? "chevron-down" : "chevron-right", 12));
 }
 
+const isBare = () => props()?.bare === true;
+
 // A sidebar panel's frame. A tab's content sits inside Herdr's pane frame, so `framed: false`.
 export function Panel({ id, framed = true }) {
   const t = theme();
+  const bare = isBare();
   return v_flex()
     .id(id)
     .size_full()
     .min_h(0)
     .overflow_hidden()
-    .bg(t.background)
     .text_color(t.foreground)
     .text_size(TEXT.body)
-    .when(framed, (el) => el.rounded(RADIUS.panel).border_1().border_color(t.border));
+    .when(!bare, (el) => el.bg(t.background))
+    .when(framed && !bare, (el) => el.rounded(RADIUS.panel).border_1().border_color(t.border));
 }
 
 export function PanelHeader() {
   const t = theme();
+  const bare = isBare();
   return h_flex()
-    .h(SIZE.header)
+    .h(bare ? 32 : SIZE.header)
     .flex_none()
     .px(14)
     .gap(8)
     .items_center()
-    .border_b(1)
-    .border_color(t.border);
+    .when(bare, (el) => el.text_size(12.5))
+    .when(!bare, (el) => el.border_b(1).border_color(t.border));
 }
 
 // A row matching Herdr's pane header, for a layout that doesn't use ours.
@@ -120,7 +124,7 @@ export function HeaderTab({ id, label, count, active, onClick }) {
   const t = theme();
   return h_flex()
     .id(id)
-    .h(SIZE.tab)
+    .h(isBare() ? 26 : SIZE.tab)
     .flex_none()
     .px(10)
     .gap(7)
