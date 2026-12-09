@@ -62,6 +62,7 @@ usage() {
   printf "  brew     Install Homebrew packages\n"
   printf "  mise     Configure Mise toolchains\n"
   printf "  macos    Apply macOS defaults\n"
+  printf "  exclusions  Apply Time Machine exclusions and list folders for Spotlight\n"
   printf "  vscode   Install VS Code extensions\n"
   printf "  links    Create configuration symlinks and select the Herdr layout\n"
   printf "  help     Show this help\n"
@@ -156,6 +157,40 @@ set_macos_defaults() {
   # Finder
   defaults write com.apple.finder DisableAllAnimations -bool true
   log_ok "macOS defaults applied"
+}
+
+configure_folder_exclusions() {
+  section "Spotlight and Time Machine exclusions"
+  local -a folders existing
+  local folder
+  folders=(
+    "$HOME/Library/Caches"
+    "$HOME/Library/pnpm"
+    "$HOME/Library/Application Support/Claude"
+    "$HOME/Library/Application Support/Codex"
+    "$HOME/Library/Application Support/Cursor"
+    "$HOME/Library/Application Support/Antigravity"
+    "$HOME/.claude"
+    "$HOME/.codex"
+    "$HOME/.cursor"
+    "$HOME/.gemini"
+    "$HOME/.grok"
+  )
+
+  log "In System Settings > Spotlight > Search Privacy, add these folders:"
+  for folder in "${folders[@]}"; do
+    if [[ -d "$folder" ]]; then
+      printf '  %s\n' "$folder"
+      existing+=("$folder")
+    else
+      log_warn "Folder not found, apply exclusions once it exists: $folder"
+    fi
+  done
+
+  if (( ${#existing[@]} )); then
+    tmutil addexclusion "${existing[@]}"
+    log_ok "Time Machine exclusions applied"
+  fi
 }
 
 install_vscode_extensions() {
@@ -274,10 +309,11 @@ SYMLINKS=(
 
 case "$TARGET" in
   all)
-    check_dependencies defaults brew mise xargs code swiftc launchctl plutil open
+    check_dependencies defaults brew mise xargs code swiftc launchctl plutil open tmutil
     install_brew_pkgs
     configure_mise
     set_macos_defaults
+    configure_folder_exclusions
     install_vscode_extensions
     link_batch
     configure_aerospace
@@ -295,8 +331,13 @@ case "$TARGET" in
     configure_mise
     ;;
   macos)
-    check_dependencies defaults
+    check_dependencies defaults tmutil
     set_macos_defaults
+    configure_folder_exclusions
+    ;;
+  exclusions)
+    check_dependencies tmutil
+    configure_folder_exclusions
     ;;
   vscode)
     check_dependencies code

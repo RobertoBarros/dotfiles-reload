@@ -79,7 +79,7 @@ Ao executar [`install.sh`](install.sh), o script:
 1. verifica se as dependências necessárias para o alvo escolhido estão disponíveis;
 2. instala ferramentas de linha de comando, aplicativos e fontes pelo Homebrew;
 3. instala e define versões globais de Ruby, Node.js, Yarn e Python pelo Mise;
-4. altera preferências do macOS para reduzir animações e acelerar teclado, Dock e Finder;
+4. aplica preferências do macOS, configura exclusões do Time Machine e lista as pastas a excluir do Spotlight;
 5. instala as extensões listadas em [`visual-studio-code/extensions.txt`](visual-studio-code/extensions.txt);
 6. cria links simbólicos entre este repositório e os arquivos de configuração no diretório pessoal;
 7. compila e inicia o serviço de bordas e abre o AeroSpace, ambos configurados para iniciar no login;
@@ -186,6 +186,7 @@ Os alvos disponíveis são:
 | `brew`   | Instala os pacotes e aplicativos do Homebrew                             |
 | `mise`   | Instala e configura Ruby, Node.js, Yarn e Python                         |
 | `macos`  | Aplica as preferências do macOS                                          |
+| `exclusions` | Aplica as exclusões do Time Machine e lista as pastas para o Spotlight |
 | `vscode` | Instala as extensões do VS Code                                          |
 | `links`  | Cria os links simbólicos das configurações                               |
 
@@ -202,6 +203,12 @@ Durante a criação dos links simbólicos, o instalador remove qualquer arquivo,
 - os atalhos e aplicativos definidos em [`aerospace/aerospace.toml`](aerospace/aerospace.toml).
 
 ## Configurações aplicadas
+
+### Spotlight e Time Machine
+
+Os alvos `all`, `macos` e `exclusions` registram as exclusões das pastas existentes no Time Machine. Para excluir as mesmas pastas das buscas, adicione os caminhos exibidos pelo instalador em **Ajustes do Sistema → Spotlight → Privacidade na Busca**. No seletor de pastas, use `⌘⇧G` para informar o caminho, inclusive para pastas ocultas.
+
+Se uma pasta ainda não existir ou for recriada, execute `./install.sh exclusions` e confira se ela aparece na lista de privacidade do Spotlight.
 
 ### Links simbólicos
 
