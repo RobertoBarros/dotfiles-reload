@@ -1,7 +1,7 @@
 // The diff: opening a file in the centre tab, reading it, and drawing it.
-import { div } from "gpui-kit";
-import { h_flex, Scrollbar, v_virtual_list } from "gpui-base";
-import { spaces, panes, readTextFile, theme, shared, setShared, run, layout } from "herdr";
+import { div, list } from "gpui-kit";
+import { h_flex, v_flex, Scrollbar } from "gpui-base";
+import { spaces, panes, readTextFile, theme, shared, setShared, run, layout, settings } from "herdr";
 import { diffRows, splitDiffRows, conflictRows } from "../git/model.js";
 import { WHOLE_FILE_LINES, languageOf, syntaxColors, tokenizeLine } from "../syntax.js";
 import { TEXT, SIZE, codeFont, codeSize, FileIcon, Panel, PaneBar, DiffStat, Message, TextButton } from "./ui.js";
@@ -9,12 +9,40 @@ import { fileIcon, isLight } from "../file-icons.js";
 
 const TAB_OPEN_TIMEOUT_MS = 1500;
 const NO_PATCH = "No text diff: GitHub leaves out binary and very large files.";
-// In widths of the code font's size, so a diff looks the same at any terminal size.
+// Approximate the advance of a monospace character, with room for rounding.
 const CHAR_WIDTH = 0.62;
-const GUTTERS = 10;
 const rowHeight = () => Math.round(codeSize() * 1.5);
-const scrollWidth = (lengths) =>
-  Math.max(300, ...lengths.map((length) => (length * CHAR_WIDTH + GUTTERS) * codeSize()));
+
+// Wrap at whitespace when possible, and split long tokens without splitting a surrogate pair.
+function wrapRuns(runs, columns) {
+  const text = runs.map((run) => run.text).join("");
+  if (text.length <= columns) return [runs];
+  const lines = [];
+  let start = 0;
+  let runIndex = 0;
+  let runStart = 0;
+  while (start < text.length) {
+    let end = Math.min(start + columns, text.length);
+    if (end < text.length && !/\s/.test(text[end])) {
+      const space = text.slice(start, end).search(/\s+\S*$/);
+      if (space > 0) end = start + space + 1;
+    }
+    if (/^[\uDC00-\uDFFF]$/.test(text[end] ?? "")) end--;
+    const line = [];
+    while (runStart < end) {
+      const run = runs[runIndex];
+      const runEnd = runStart + run.text.length;
+      const part = run.text.slice(Math.max(start - runStart, 0), end - runStart);
+      if (part) line.push({ text: part, kind: run.kind });
+      if (runEnd > end) break;
+      runIndex++;
+      runStart = runEnd;
+    }
+    lines.push(line);
+    start = end;
+  }
+  return lines;
+}
 
 export const diffMethods = {
   // A reopened tab shows the file it last showed. Never replaces a live entry,
@@ -114,7 +142,6 @@ export const diffMethods = {
     this.scope = selected.scope;
     this.commitRef = selected.commit ?? null;
     this.commitFile = selected.file ?? null;
-    this.splitOffset = 0;
     this.rows = [];
     this.note = null;
     this.diffToken++;
@@ -197,8 +224,6 @@ export const diffMethods = {
     this.truncated = false;
     this.rows = rows;
     this.pairedRows = paired;
-    const lengths = rows.map((row) => row.text.length);
-    this.width = scrollWidth(lengths);
   },
 
   loadDiff(cx) {
@@ -288,7 +313,6 @@ export const diffMethods = {
       .map((line) => (line.length > maxLength ? `${line.slice(0, maxLength)}…` : line));
     this.rows = diffRows(visible);
     this.pairedRows = splitDiffRows(this.rows);
-    this.width = scrollWidth(visible.map((line) => line.length));
   },
 
   conflictLabel() {
@@ -396,50 +420,32 @@ export const diffMethods = {
   renderDiffRows(split) {
     const rows = split ? (this.pairedRows ?? []) : this.rows;
     const listId = `diff-${this.context}-${this.path}-${this.scope}-${this.diffLayout}`;
-    const list = v_virtual_list(
-      listId,
-      rows.length,
-      rowHeight(),
-      (i) => String(i),
-      (range) =>
-        rows
-          .slice(range.start, range.end)
-          .map((row) => (split ? this.splitRow(row) : this.inlineRow(row))),
-    ).size_full();
     return div()
+      .id("diff-viewport")
       .flex_1()
       .min_h(0)
+      .min_w(0)
       .relative()
       .font_family(codeFont())
       .text_size(codeSize())
-      .child(split ? this.scrollsTogether(list) : this.scrollsSideways(list))
+      .on_size_change(({ width }, cx) => {
+        if (width === this.diffWidth) return;
+        this.diffWidth = width;
+        cx.notify();
+      })
+      .child(list(listId, rows.length, (i) => String(i), (i) =>
+        split ? this.splitRow(rows[i]) : this.inlineRow(rows[i]),
+      ).size_full())
       .child(Scrollbar.vertical(listId).viewport_from_layout().absolute().inset_0());
   },
 
-  // Side by side moves both columns with one offset, keeping the line numbers still.
-  scrollsTogether(list) {
-    return list.on_scroll_wheel((e, cx) => {
-      const delta = e.delta.x || (e.modifiers?.shift ? e.delta.y : 0);
-      if (!delta) return;
-      const furthest = Math.max(0, (this.width || 300) - 160);
-      this.splitOffset = Math.max(0, Math.min(furthest, this.splitOffset - delta));
-      cx.stop_propagation();
-      cx.notify();
-    });
-  },
-
-  scrollsSideways(list) {
-    return div()
-      .id("diff-x")
-      .size_full()
-      .overflow_x_scrollbar()
-      .child(
-        div()
-          .w_full()
-          .min_w(this.width || 300)
-          .h_full()
-          .child(list),
-      );
+  codeColumns(split) {
+    const width = (this.diffWidth ?? 640) / (settings().zoom || 1);
+    const gutters = split || this.conflictCount ? 4.5 : 8;
+    const spacing = split ? 25 : this.conflictCount ? 28 : 36;
+    const fontSize = codeSize();
+    const textWidth = (split ? width / 2 : width) - gutters * fontSize - spacing;
+    return Math.max(2, Math.floor(textWidth / (CHAR_WIDTH * fontSize)));
   },
 
   // The text colour and background of a row, by what kind of line it is.
@@ -457,7 +463,7 @@ export const diffMethods = {
   inlineRow(row) {
     const t = theme();
     if (row.kind === "@")
-      return div().h(rowHeight()).px(12).w_full().bg(t.raised).text_color(t.accent).child(row.text);
+      return div().min_h(rowHeight()).px(12).w_full().bg(t.raised).whitespace_normal().text_color(t.accent).child(row.text);
     const { color, background } = this.rowLook(row.kind);
     const gutter = (value) =>
       div()
@@ -468,15 +474,15 @@ export const diffMethods = {
         .child(value === undefined ? "" : String(value));
     const sign = row.kind === "+" || row.kind === "-" ? row.kind : "";
     return h_flex()
-      .h(rowHeight())
+      .min_h(rowHeight())
       .w_full()
       .gap(8)
-      .items_center()
+      .items_start()
       .when(Boolean(background), (el) => el.bg(background))
       .when(!this.conflictCount, (el) => el.child(gutter(row.old)))
       .child(gutter(row.next))
       .child(div().w(codeSize()).flex_none().text_color(color).child(sign))
-      .child(div().flex_1().min_w(0).whitespace_nowrap().child(this.codeText(row, color)));
+      .child(div().flex_1().min_w(0).child(this.codeText(row, color, this.codeColumns(false))));
   },
 
   // Worked out once per diff, since rows are drawn on every scroll. The old and new sides
@@ -523,19 +529,21 @@ export const diffMethods = {
 
   // Text that isn't a token takes the theme's own colour on a change: the background and
   // the sign already say it was added or removed.
-  codeText(row, color) {
-    const runs = row ? this.runsOf(row) : null;
-    if (!runs) return div().text_color(color).child(row?.text || " ");
+  codeText(row, color, columns) {
+    if (!row) return div();
+    const runs = this.runsOf(row);
     const t = theme();
     const colors = syntaxColors(t);
-    return h_flex().children(
-      runs.map((run) =>
-        div()
+    const fallback = runs ? t.foreground : color;
+    const lines = wrapRuns(runs ?? [{ text: row.text || " ", kind: null }], columns);
+    return v_flex().children(
+      lines.map((line) => h_flex().h(rowHeight()).items_center().children(
+        line.map((run) => div()
           .flex_none()
           .whitespace_nowrap()
-          .text_color(colors[run.kind] ?? t.foreground)
-          .child(run.text || " "),
-      ),
+          .text_color(colors[run.kind] ?? fallback)
+          .child(run.text || " ")),
+      )),
     );
   },
 
@@ -543,22 +551,22 @@ export const diffMethods = {
     const t = theme();
     if (row.kind !== "pair")
       return div()
-        .h(rowHeight())
+        .min_h(rowHeight())
         .px(12)
         .w_full()
         .bg(t.raised)
         .text_color(row.kind === "@" ? t.accent : t.dim)
-        .truncate()
+        .whitespace_normal()
         .child(row.text);
+    const columns = this.codeColumns(true);
     const side = (entry, line, right) => {
       const { color, background } = this.rowLook(entry?.kind);
       const sign = entry?.kind === "+" || entry?.kind === "-" ? entry.kind : "";
       return h_flex()
         .flex_1()
         .min_w(0)
-        .h_full()
         .gap(6)
-        .items_center()
+        .items_start()
         .overflow_hidden()
         .when(right, (el) => el.border_l(1).border_color(t.border))
         .when(Boolean(background), (el) => el.bg(background))
@@ -572,24 +580,12 @@ export const diffMethods = {
             .child(entry ? String(line ?? "") : ""),
         )
         .child(div().w(codeSize()).flex_none().text_color(color).child(sign))
-        .child(
-          div()
-            .flex_1()
-            .min_w(0)
-            .overflow_hidden()
-            .child(
-              div()
-                .w(this.width || 300)
-                .flex_none()
-                .ml(-this.splitOffset)
-                .whitespace_nowrap()
-                .child(this.codeText(entry, color)),
-            ),
-        );
+        .child(div().flex_1().min_w(0).child(this.codeText(entry, color, columns)));
     };
     return h_flex()
-      .h(rowHeight())
+      .min_h(rowHeight())
       .w_full()
+      .items_stretch()
       .child(side(row.left, row.left?.old, false))
       .child(side(row.right, row.right?.next, true));
   },

@@ -66,7 +66,6 @@ class BetterChanges extends View {
     this.collapsed = new Set(JSON.parse(localStorage.getItem("collapsed") ?? "[]"));
     this.files = [];
     this.rows = [];
-    this.splitOffset = 0;
     this.diffToken = 0;
     this.resetCommits();
     if (this.mode === "sidebar") this.initCommitBox(cx);
