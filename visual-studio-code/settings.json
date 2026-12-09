@@ -53,8 +53,8 @@
 
   // ===== RuboCop =====
   "rubocop.mode": "enableUnconditionally", // Usa Bundler quando o projeto tem rubocop, ou faz fallback para o rubocop global do mise
-  "rubocop.bundleCommandPath": "${userHome}/.local/share/mise/shims/bundle", // Usa shim do mise para respeitar a versão Ruby do projeto
-  "rubocop.commandPath": "${userHome}/.local/share/mise/shims/rubocop", // Usa shim do mise em arquivos avulsos ou projetos sem rubocop no Gemfile
+  "rubocop.bundleCommandPath": "${userHome}/.local/share/mise/shims/ruby -S bundle", // Executa o Bundler com o Ruby selecionado pelo mise
+  "rubocop.commandPath": "${userHome}/.local/share/mise/shims/ruby -S rubocop", // Usa o mesmo Ruby no fallback sem RuboCop no Gemfile
 
   // ===== RubyLSP =====
   "rubyLsp.enabledFeatures": {
