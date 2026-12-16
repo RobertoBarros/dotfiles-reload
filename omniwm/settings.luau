@@ -186,7 +186,7 @@ local settings: OmniWMSettings = {
         enabled = true,
         inactiveWindowDimming = {
             direction = "dark",
-            enabled = false,
+            enabled = true,
             strength = 0.05,
         },
         width = 3,
@@ -1382,10 +1382,10 @@ local settings: OmniWMSettings = {
         backgroundBlurRadius = 0,
         backgroundEffect = "standardBlur",
         enabled = true,
-        heightPercent = 50,
-        monitorMode = "focusedWindow",
+        heightPercent = 70,
+        monitorMode = "mainMonitor",
         opacity = 1,
-        position = "center",
+        position = "top",
         provider = "ghostty",
         widthPercent = 50,
     },
@@ -1485,7 +1485,7 @@ local settings: OmniWMSettings = {
     workspaces = {
         {
             id = "AD36F001-C57E-41A5-AC1D-DF5249D007F0",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
