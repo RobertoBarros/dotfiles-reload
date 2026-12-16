@@ -2,6 +2,8 @@
 local settings: OmniWMSettings = {
     appRules = {
         {
+            assignToWorkspace = "4",
+            assignToWorkspaceForAllWindows = true,
             bundleId = "com.openai.codex",
             id = "6A31F08A-4051-4354-B439-42F4C71894A3",
             minHeight = 600,
@@ -14,6 +16,8 @@ local settings: OmniWMSettings = {
             minWidth = 950,
         },
         {
+            assignToWorkspace = "1",
+            assignToWorkspaceForAllWindows = true,
             bundleId = "com.google.Chrome",
             id = "486CEFA6-69AA-4A3C-AF27-BCD38F4F138B",
             minHeight = 375,
@@ -50,6 +54,8 @@ local settings: OmniWMSettings = {
             minWidth = 500,
         },
         {
+            assignToWorkspace = "5",
+            assignToWorkspaceForAllWindows = true,
             bundleId = "com.spotify.client",
             id = "2DE9390B-0DB4-4D0C-9ABA-06F76F1D4EA9",
             minHeight = 600,
@@ -78,6 +84,78 @@ local settings: OmniWMSettings = {
             id = "552FB77D-BF0E-4737-90A6-B5BC6986C579",
             minHeight = 320,
             minWidth = 660,
+        },
+        {
+            assignToWorkspace = "2",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.cmuxterm.app",
+            id = "42FD956B-6BC5-4398-A427-D8EB45AAFD62",
+        },
+        {
+            assignToWorkspace = "2",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "dev.herdr.app",
+            id = "BECF7996-9C38-4517-AE29-D3FF979017F6",
+        },
+        {
+            assignToWorkspace = "2",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.apple.Terminal",
+            id = "42148D11-768B-4919-A2DF-D302EF3AD15D",
+        },
+        {
+            assignToWorkspace = "2",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.github.wez.wezterm",
+            id = "58EE9AF3-5332-4EEF-9B28-029EB72041BD",
+        },
+        {
+            assignToWorkspace = "3",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.microsoft.VSCode",
+            id = "FAB00F42-C803-471C-BD85-A7FD83BB4615",
+        },
+        {
+            assignToWorkspace = "4",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.openai.chat",
+            id = "19C75CCD-A443-4C95-A88E-5DEAB0A91447",
+        },
+        {
+            assignToWorkspace = "4",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.anthropic.claudefordesktop",
+            id = "3582C5ED-032D-4C0B-9AE6-9E5402C98397",
+        },
+        {
+            assignToWorkspace = "5",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "net.whatsapp.WhatsApp",
+            id = "CFB2CB01-6755-4B4C-BB76-306910551461",
+        },
+        {
+            assignToWorkspace = "5",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.google.Chrome.app.agimnkijcaahngcdmfeangaknmldooml",
+            id = "20F7D512-63F3-47F1-9367-EAF1EFFD9F76",
+        },
+        {
+            assignToWorkspace = "5",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.google.Chrome.app.fmgjjmmmlfnkbppncabfkddbjimcfncm",
+            id = "5E801F62-54D4-467C-952B-C5A07BF8EBB4",
+        },
+        {
+            assignToWorkspace = "5",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.tinyspeck.slackmacgap",
+            id = "72BE49F8-92B4-4060-B694-7E00CD5E65FF",
+        },
+        {
+            assignToWorkspace = "6",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.google.Chrome.app.kjgfgldnnfoeklkmfkjfagphfepbbdan",
+            id = "D22DB591-E7BB-4B45-9C6F-0D6C4D2F8221",
         },
     },
     appTheming = {
@@ -1441,12 +1519,11 @@ local settings: OmniWMSettings = {
             id = "8B8C45D6-CE9E-41D9-BD50-BE4989D5E3DE",
             layoutType = "niri",
             monitorAssignment = {
-                type = "main",
+                type = "secondary",
             },
             name = "5",
         },
         {
-            displayName = "❤️",
             id = "5953F2BF-A378-4266-91B2-287174C4FA4D",
             layoutType = "default",
             monitorAssignment = {
@@ -1455,11 +1532,10 @@ local settings: OmniWMSettings = {
             name = "6",
         },
         {
-            displayName = "🚀",
             id = "A7D5E104-6985-4516-8ED5-07F144F2A33D",
             layoutType = "default",
             monitorAssignment = {
-                type = "secondary",
+                type = "main",
             },
             name = "7",
         },
