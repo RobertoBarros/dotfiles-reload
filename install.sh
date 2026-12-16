@@ -105,8 +105,11 @@ install_brew_pkgs() {
     brew install --cask herdr-app
   fi
   brew install --cask hyperkey
-  brew install --cask hammerspoon
-  brew install --cask nikitabobko/tap/aerospace
+  if [[ "$mac_arch" == arm64 ]] && is-at-least 26 "$macos_version"; then
+    brew install --cask omniwm
+  else
+    log_warn "Skipping OmniWM on macOS $macos_version ($mac_arch; requires macOS 26 or later on Apple silicon)"
+  fi
   if is-at-least 26 "$macos_version"; then
     brew install --cask thaw
   else
@@ -273,14 +276,31 @@ RUBY
   log_ok "Herdr layout selected for next launch: $layout"
 }
 
-configure_aerospace() {
-  section "AeroSpace"
-  local borders_controller="${DOTFILES_ROOT}/aerospace/borders/aerospace-borders"
+configure_omniwm() {
+  section "OmniWM"
+  if ! open -b com.barut.OmniWM; then
+    log_warn "Could not open OmniWM"
+    return
+  fi
 
-  "${DOTFILES_ROOT}/aerospace/borders/build.sh"
-  "$borders_controller" restart
-  open -a AeroSpace
-  log_ok "AeroSpace and borders configured to start at login"
+  if osascript >/dev/null <<'APPLESCRIPT'
+use framework "AppKit"
+use scripting additions
+
+set workspace to current application's NSWorkspace's sharedWorkspace()
+set omniwmURL to workspace's URLForApplicationWithBundleIdentifier:"com.barut.OmniWM"
+set omniwmPath to (omniwmURL's |path|()) as text
+tell application "System Events"
+  if not (exists login item "OmniWM") then
+    make new login item at end with properties {path:omniwmPath, hidden:false}
+  end if
+end tell
+APPLESCRIPT
+  then
+    log_ok "OmniWM configured to start at login"
+  else
+    log_warn "Enable Start at Login in OmniWM Settings > General > Startup"
+  fi
 }
 
 # ---------- main ----------
@@ -298,9 +318,7 @@ SYMLINKS=(
   "${DOTFILES_ROOT}/cmux/cmux.json:$HOME/.config/cmux/cmux.json"
   "${DOTFILES_ROOT}/ghostty/config:$HOME/.config/ghostty/config"
   "${DOTFILES_ROOT}/herdr-app:$HOME/.config/herdr-app"
-  "${DOTFILES_ROOT}/aerospace/aerospace.toml:$HOME/.aerospace.toml"
-  "${DOTFILES_ROOT}/aerospace/borders/aerospace-borders:$HOME/.local/bin/aerospace-borders"
-  "${DOTFILES_ROOT}/hammerspoon/init.lua:$HOME/.hammerspoon/init.lua"
+  "${DOTFILES_ROOT}/omniwm/settings.luau:$HOME/.config/omniwm/settings.luau"
   "${DOTFILES_ROOT}/gitconfig:$HOME/.gitconfig"
   "${DOTFILES_ROOT}/irbrc:$HOME/.irbrc"
   "${DOTFILES_ROOT}/rspec:$HOME/.rspec"
@@ -309,14 +327,14 @@ SYMLINKS=(
 
 case "$TARGET" in
   all)
-    check_dependencies defaults brew mise xargs code swiftc launchctl plutil open tmutil
+    check_dependencies defaults brew mise xargs code open osascript tmutil
     install_brew_pkgs
     configure_mise
     set_macos_defaults
     configure_folder_exclusions
     install_vscode_extensions
     link_batch
-    configure_aerospace
+    configure_omniwm
 
     section "Restarting shell"
     log_step "exec zsh"

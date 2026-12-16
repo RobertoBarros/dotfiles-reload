@@ -2,55 +2,20 @@
 
 Configuração pessoal para preparar um Mac como ambiente de desenvolvimento, com foco em Ruby, JavaScript, Python e produtividade no terminal. O projeto centraliza preferências de shell, terminais, editor, Git e gerenciamento de janelas, permitindo recriar o ambiente com um único script.
 
-> Este repositório contém preferências pessoais e deve ser revisado antes da instalação, principalmente a identidade do Git, a configuração SSH e os atalhos do AeroSpace.
+> Este repositório contém preferências pessoais e deve ser revisado antes da instalação, principalmente a identidade do Git, a configuração SSH e os atalhos do OmniWM.
 
 ## Atalhos rápidos
 
-Nos atalhos do AeroSpace, `Caps` representa `Cmd + Option + Control` por meio do Hyperkey.
+### OmniWM
 
-### Abrir aplicativos
+Estes são os atalhos de fábrica. Para ver ou mudar os atalhos ativos, abra **Settings → Keyboard Shortcuts** pelo ícone do OmniWM na barra de menus.
 
-| Atalho         | Aplicativo/ação                                         |
-| -------------- | ------------------------------------------------------- |
-| `Caps+C`       | Abre o Google Chrome                                    |
-| `Caps+Shift+C` | Abre uma nova instância do Google Chrome como visitante |
-| `Caps+F`       | Abre o Finder no workspace atual                        |
-| `Caps+G`       | Abre o Gmail                                            |
-| `Caps+H`       | Abre o ChatGPT                                          |
-| `Caps+K`       | Abre o Slack                                            |
-| `Caps+L`       | Abre `localhost:3000` em uma aba do Chrome              |
-| `Caps+M`       | Abre o Google Meet                                      |
-| `Caps+S`       | Abre o Spotify                                          |
-| `Caps+T`       | Abre o Herdr                                            |
-| `Caps+V`       | Abre o Visual Studio Code                               |
-| `Caps+W`       | Abre o WhatsApp                                         |
-| `Caps+X`       | Abre o X                                                |
-| `Caps+Y`       | Abre o YouTube                                          |
-
-Aplicativos fechados abrem no workspace atual. Aplicativos já abertos ativam sua janela existente.
-
-### AeroSpace — janelas e workspaces
-
-| Atalho                      | Ação                                                             |
-| --------------------------- | ---------------------------------------------------------------- |
-| `Caps+Setas`                | Move o foco entre as janelas                                     |
-| `Caps+\`` / `Caps+Shift+\`` | Alterna entre as janelas do mesmo aplicativo, avançando/voltando |
-| `Caps+Shift+Setas`          | Move a janela na direção escolhida                               |
-| `F1` até `F10`              | Vai para os workspaces 1 a 10                                    |
-| `Caps+F1` até `Caps+F10`    | Move a janela para o workspace escolhido e vai até ele           |
-| `Caps+N`                    | Move a janela para o primeiro workspace vazio e vai até ele      |
-| `Caps+Shift+N`              | Vai para o primeiro workspace vazio                              |
-| `Caps+[` / `Caps+]`         | Vai para o workspace não vazio anterior/seguinte                 |
-| `Caps+Tab`                  | Alterna entre o workspace atual e o anterior                     |
-| `Caps+Shift+Tab`            | Move o workspace para o próximo monitor                          |
-| `Caps+,` / `Caps+/`         | Usa layout accordion/tiles                                       |
-| `Caps+=` / `Caps+-`         | Aumenta/diminui o tamanho da janela                              |
-| `Caps+R`                    | Reorganiza a árvore de janelas                                   |
-| `Caps+Enter`                | Ativa ou desativa tela cheia                                     |
-| `Caps+Shift+F`              | Alterna entre janela flutuante e lado a lado                     |
-| `Caps+Shift+E`              | Entra no modo de serviço do AeroSpace                            |
-
-A lista completa, incluindo os comandos do modo de serviço, está em [`aerospace/cheatsheet.md`](aerospace/cheatsheet.md).
+| Atalho | Ação |
+| --- | --- |
+| `Option+Setas` | Move o foco entre as janelas |
+| `Option+Shift+Setas` | Move a janela em foco |
+| `Option+1` a `Option+9` | Alterna entre os workspaces |
+| `Option+Shift+O` | Abre a visão geral |
 
 ### WezTerm
 
@@ -82,7 +47,7 @@ Ao executar [`install.sh`](install.sh), o script:
 4. aplica preferências do macOS, configura exclusões do Time Machine e lista as pastas a excluir do Spotlight;
 5. instala as extensões listadas em [`visual-studio-code/extensions.txt`](visual-studio-code/extensions.txt);
 6. cria links simbólicos entre este repositório e os arquivos de configuração no diretório pessoal;
-7. compila e inicia o serviço de bordas e abre o AeroSpace, ambos configurados para iniciar no login;
+7. abre o OmniWM e registra sua abertura no login em Macs compatíveis;
 8. reinicia a sessão atual do Zsh.
 
 ## Softwares instalados
@@ -97,8 +62,8 @@ Ao executar [`install.sh`](install.sh), o script:
 | Zsh                        | `zsh-syntax-highlighting`, `zsh-autosuggestions` | Destaque de comandos e sugestões baseadas no histórico                                 |
 | Terminais                  | WezTerm e cmux                                   | Emuladores/ambientes de terminal configurados pelo repositório                         |
 | Terminais e agentes         | Herdr                                            | Aplicativo desktop para terminais e agentes de programação                            |
-| Gerenciamento de janelas   | AeroSpace                                        | Organização automática das janelas em layouts e workspaces                             |
-| Atalhos                    | Hyperkey                                         | Transforma uma tecla em `Cmd + Option + Control` para acionar os atalhos do AeroSpace  |
+| Gerenciamento de janelas   | OmniWM                                        | Organização automática das janelas em layouts e workspaces                             |
+| Atalhos                    | Hyperkey                                         | Transforma uma tecla em `Cmd + Option + Control` para uso em atalhos personalizados  |
 | Barra de menus             | Thaw                                             | Gerencia os itens da barra de menus                                                   |
 | Utilitários                | Vorssaint                                        | Mantém o Mac acordado, monitora o sistema e controla o volume por aplicativo            |
 | Fontes                     | Fira Code Nerd Font e JetBrains Mono Nerd Font   | Fontes com ligaduras e ícones para editor e terminal                                   |
@@ -126,9 +91,7 @@ São instaladas 35 extensões voltadas principalmente a Ruby/Rails, ERB, Stimulu
 | Visual Studio Code                 | Recebe configurações e extensões; o comando `code` é obrigatório   |
 | Mise                               | Gerencia as linguagens e ativa os runtimes no Zsh                  |
 | Ghostty                            | Recebe tema, fonte e preferências por link simbólico               |
-| Google Chrome                      | É usado pelo script de abertura de abas e por atalhos do AeroSpace |
-| ChatGPT, Slack, Spotify e WhatsApp | Possuem atalhos no AeroSpace                                       |
-| Gmail, Google Meet e YouTube       | Os atalhos esperam aplicativos web instalados pelo Chrome          |
+| Google Chrome                      | É usado pelo script de abertura de abas                           |
 
 ## Pré-requisitos
 
@@ -192,15 +155,14 @@ Os alvos disponíveis são:
 
 Use `./install.sh help` para consultar essa lista no terminal.
 
-Para usar outro diretório, ajuste antes os caminhos presentes em [`oh-my-zsh/aliases.sh`](oh-my-zsh/aliases.sh) e [`aerospace/aerospace.toml`](aerospace/aerospace.toml).
+Para usar outro diretório, ajuste antes os caminhos presentes em [`oh-my-zsh/aliases.sh`](oh-my-zsh/aliases.sh).
 
 ### Atenção antes de executar
 
 Durante a criação dos links simbólicos, o instalador remove qualquer arquivo, diretório ou link que já exista nos destinos abaixo. Ele **não cria backup automático**. Faça uma cópia das configurações que deseja preservar e revise, em especial:
 
 - [`gitconfig`](gitconfig), que contém nome e e-mail usados nos commits;
-- [`ssh/config`](ssh/config), que define a chave `~/.ssh/id_ed25519` como identidade padrão;
-- os atalhos e aplicativos definidos em [`aerospace/aerospace.toml`](aerospace/aerospace.toml).
+- [`ssh/config`](ssh/config), que define a chave `~/.ssh/id_ed25519` como identidade padrão.
 
 ## Configurações aplicadas
 
@@ -223,7 +185,7 @@ Os links mantêm o repositório como fonte das configurações. Alterações fei
 | `cmux/cmux.json`                   | `~/.config/cmux/cmux.json`                              |
 | `ghostty/config`                   | `~/.config/ghostty/config`                              |
 | `herdr-app/`                      | `~/.config/herdr-app`                                  |
-| `aerospace/aerospace.toml`         | `~/.aerospace.toml`                                     |
+| `omniwm/settings.luau`             | `~/.config/omniwm/settings.luau`                         |
 | `gitconfig`                        | `~/.gitconfig`                                          |
 | `irbrc`                            | `~/.irbrc`                                              |
 | `rspec`                            | `~/.rspec`                                              |
@@ -255,24 +217,21 @@ O script reduz ou desativa animações globais, do Dock e do Finder, ativa a red
 
 O Zsh é configurado com Oh My Zsh, ativação automática do Mise, busca de histórico por prefixo, integração do `fzf` e aliases para Git, `eza`, `yazi`, servidor HTTP local e tarefas comuns de desenvolvimento.
 
-O AeroSpace organiza aplicativos em workspaces numéricos e usa `Caps Lock` como Hyperkey (`Cmd + Option + Control`). Consulte todos os atalhos em [`aerospace/cheatsheet.md`](aerospace/cheatsheet.md).
+### Gerenciamento de janelas
 
-O serviço de bordas permanece residente sob supervisão do `launchd`:
+O OmniWM requer macOS 26 ou mais recente em Apple Silicon. Mantenha **Monitores têm Spaces separados** ativo em **Ajustes do Sistema → Mesa e Dock → Mission Control** e conceda **Acessibilidade** e **Monitoramento de Entrada** na primeira abertura. Se o macOS pedir permissão para o instalador gerenciar os itens de início, permita ou ative **Start at Login** em **OmniWM → Settings → General → Startup**. As preferências e atalhos ficam em `~/.config/omniwm/settings.luau`. [Guia do OmniWM](https://omniwm.app/guides/quick-start/)
 
-```zsh
-aerospace-borders start
-aerospace-borders status
-aerospace-borders stop
-```
+Ao migrar uma instalação anterior, retire o AeroSpace dos itens de início e encerre o app se estiver aberto. Desative o serviço antigo de bordas com `launchctl disable "gui/$(id -u)/com.roberto.aerospace-borders"`. Se ainda estiver ativo, encerre-o com `aerospace-borders stop`. O Hammerspoon desta configuração exibe a lista antiga de atalhos e pode ser retirado dos itens de início.
 
 ## Estrutura do repositório
 
 ```text
 .
-├── aerospace/           # Gerenciador de janelas, atalhos e scripts auxiliares
+├── aerospace/           # Configuração e scripts do AeroSpace para referência
 ├── cmux/                # Atalhos do cmux
 ├── ghostty/             # Tema e preferências do Ghostty
 ├── oh-my-zsh/           # Zsh, plugins, variáveis e aliases
+├── omniwm/              # Preferências e atalhos do OmniWM
 ├── ssh/                 # Configuração do cliente SSH
 ├── visual-studio-code/  # Settings, perfil alternativo e extensões
 ├── wezterm/             # Tema, fonte, panes e atalhos do WezTerm
@@ -286,7 +245,7 @@ aerospace-borders stop
 brew list
 mise ls
 code --list-extensions
-ls -l ~/.zshrc ~/.gitconfig ~/.aerospace.toml
+ls -l ~/.zshrc ~/.gitconfig
 ```
 
 Se o terminal não carregar as novas configurações automaticamente, abra uma nova janela ou execute `exec zsh`.

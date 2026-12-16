@@ -1,6 +1,6 @@
 config-version = 2
 
-start-at-login = true
+start-at-login = false
 after-startup-command = [
   'move-workspace-to-monitor --workspace 5 secondary main',
   'move-workspace-to-monitor --workspace 6 secondary main',
