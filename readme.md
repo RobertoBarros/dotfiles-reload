@@ -225,7 +225,7 @@ O Zsh é configurado com Oh My Zsh, ativação automática do Mise, busca de his
 
 O OmniWM requer macOS 26 ou mais recente em Apple Silicon. Mantenha **Monitores têm Spaces separados** ativo em **Ajustes do Sistema → Mesa e Dock → Mission Control** e conceda **Acessibilidade** e **Monitoramento de Entrada** na primeira abertura. Se o macOS pedir permissão para o instalador gerenciar os itens de início, permita ou ative **Start at Login** em **OmniWM → Settings → General → Startup**. As preferências ficam em `~/.config/omniwm/settings.luau` e os atalhos para abrir apps em `~/.config/omniwm/init.luau`. [Guia do OmniWM](https://omniwm.app/guides/quick-start/)
 
-Ao migrar uma instalação anterior, retire o AeroSpace dos itens de início e encerre o app se estiver aberto. Desative o serviço antigo de bordas com `launchctl disable "gui/$(id -u)/com.roberto.aerospace-borders"`. Se ainda estiver ativo, encerre-o com `aerospace-borders stop`. O Hammerspoon desta configuração exibe a lista antiga de atalhos e pode ser retirado dos itens de início.
+Ao migrar uma instalação anterior, retire o AeroSpace dos itens de início e encerre o app se estiver aberto. Desative o serviço antigo de bordas com `launchctl disable "gui/$(id -u)/com.roberto.aerospace-borders"`. Se ainda estiver ativo, encerre-o com `aerospace-borders stop`. Para usar um numpad separado com o OmniWM, mantenha o Hammerspoon nos itens de início. Pressione `Option` com um número de 1 a 9 para trocar de workspace e `Option+Shift` com o número para mover a janela focada.
 
 ## Estrutura do repositório
 

@@ -259,3 +259,59 @@ local function hideOverlay()
 end
 
 capsOverlayHotkey = hs.hotkey.bind({ "cmd", "alt", "ctrl", "shift" }, "/", showOverlay, hideOverlay)
+
+local event = hs.eventtap.event
+local keycodes = hs.keycodes.map
+local masks = event.rawFlagMasks
+local optionMask = masks.deviceLeftAlternate | masks.deviceRightAlternate
+local shiftMask = masks.deviceLeftShift | masks.deviceRightShift
+local workspaceModifierMask = optionMask | shiftMask
+local modifierMasks = {
+  [keycodes.alt] = masks.deviceLeftAlternate,
+  [keycodes.rightalt] = masks.deviceRightAlternate,
+  [keycodes.cmd] = masks.deviceLeftCommand,
+  [keycodes.rightcmd] = masks.deviceRightCommand,
+  [keycodes.ctrl] = masks.deviceLeftControl,
+  [keycodes.rightctrl] = masks.deviceRightControl,
+  [keycodes.shift] = masks.deviceLeftShift,
+  [keycodes.rightshift] = masks.deviceRightShift,
+  [keycodes.fn] = masks.secondaryFn,
+}
+local keypadDigits = {}
+for digit = 1, 9 do
+  keypadDigits[keycodes["pad" .. digit]] = keycodes[tostring(digit)]
+end
+
+local heldModifiers = 0
+local translatedDigits = {}
+omniNumpadTap = hs.eventtap.new({ event.types.flagsChanged, event.types.keyDown, event.types.keyUp }, function(input)
+  local keycode = input:getKeyCode()
+  local eventType = input:getType()
+
+  -- macOS drops modifiers from the other keyboard on separate numpad events.
+  if eventType == event.types.flagsChanged then
+    local mask = modifierMasks[keycode]
+    if mask then
+      heldModifiers = (heldModifiers & ~mask) | (input:rawFlags() & mask)
+    end
+    return false
+  end
+
+  local digit = keypadDigits[keycode]
+  if eventType == event.types.keyUp then
+    local translated = translatedDigits[keycode]
+    translatedDigits[keycode] = nil
+    return translated == true
+  end
+  if translatedDigits[keycode] then
+    return true
+  end
+  if not digit or heldModifiers & optionMask == 0 or heldModifiers & ~workspaceModifierMask ~= 0
+    or not hs.application.get("com.barut.OmniWM") then
+    return false
+  end
+
+  local modifiers = heldModifiers & shiftMask ~= 0 and { "alt", "shift" } or { "alt" }
+  translatedDigits[keycode] = true
+  return true, { event.newKeyEvent(modifiers, digit, true), event.newKeyEvent(modifiers, digit, false) }
+end):start()
