@@ -66,8 +66,7 @@ Ao executar [`install.sh`](install.sh), o script:
 | Terminais e agentes         | Herdr                                            | Aplicativo desktop para terminais e agentes de programação                            |
 | Gerenciamento de janelas   | OmniWM                                        | Organização automática das janelas em layouts e workspaces                             |
 | Atalhos                    | Hyperkey                                         | Transforma uma tecla em `Cmd + Option + Control` para uso em atalhos personalizados  |
-| Barra de menus             | Thaw                                             | Gerencia os itens da barra de menus                                                   |
-| Utilitários                | Vorssaint                                        | Mantém o Mac acordado, monitora o sistema e controla o volume por aplicativo            |
+| Captura de tela            | [MacShot](https://github.com/sw33tLie/macshot)    | Captura, anota e grava a tela no macOS 12 ou mais recente                              |
 | Fontes                     | Fira Code Nerd Font e JetBrains Mono Nerd Font   | Fontes com ligaduras e ícones para editor e terminal                                   |
 
 ### Ferramentas via Mise
