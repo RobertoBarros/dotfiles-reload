@@ -8,6 +8,8 @@ Configuração pessoal para preparar um Mac como ambiente de desenvolvimento, co
 
 ### OmniWM
 
+Com o Hyperkey configurado para enviar `Control+Option+Command`, os atalhos em [`omniwm/init.luau`](omniwm/init.luau) focam a janela usada mais recentemente ou abrem o app. Use `Caps+C` para Chrome, `F` para Finder, `G` para Gmail, `H` para ChatGPT, `K` para Slack, `M` para Google Meet, `S` para Spotify, `T` para Herdr, `V` para VS Code, `W` para WhatsApp, `X` para X e `Y` para YouTube. `Caps+Shift+C` abre o Chrome como convidado e `Caps+L` abre ou seleciona a aba de `localhost:3000`.
+
 Estes são os atalhos de fábrica. Para ver ou mudar os atalhos ativos, abra **Settings → Keyboard Shortcuts** pelo ícone do OmniWM na barra de menus.
 
 | Atalho | Ação |
@@ -186,6 +188,8 @@ Os links mantêm o repositório como fonte das configurações. Alterações fei
 | `ghostty/config`                   | `~/.config/ghostty/config`                              |
 | `herdr-app/`                      | `~/.config/herdr-app`                                  |
 | `omniwm/settings.luau`             | `~/.config/omniwm/settings.luau`                         |
+| `omniwm/init.luau`                 | `~/.config/omniwm/init.luau`                             |
+| `open_chrome_in_tab.sh`            | `~/.local/bin/open_chrome_in_tab`                        |
 | `gitconfig`                        | `~/.gitconfig`                                          |
 | `irbrc`                            | `~/.irbrc`                                              |
 | `rspec`                            | `~/.rspec`                                              |
@@ -219,7 +223,7 @@ O Zsh é configurado com Oh My Zsh, ativação automática do Mise, busca de his
 
 ### Gerenciamento de janelas
 
-O OmniWM requer macOS 26 ou mais recente em Apple Silicon. Mantenha **Monitores têm Spaces separados** ativo em **Ajustes do Sistema → Mesa e Dock → Mission Control** e conceda **Acessibilidade** e **Monitoramento de Entrada** na primeira abertura. Se o macOS pedir permissão para o instalador gerenciar os itens de início, permita ou ative **Start at Login** em **OmniWM → Settings → General → Startup**. As preferências e atalhos ficam em `~/.config/omniwm/settings.luau`. [Guia do OmniWM](https://omniwm.app/guides/quick-start/)
+O OmniWM requer macOS 26 ou mais recente em Apple Silicon. Mantenha **Monitores têm Spaces separados** ativo em **Ajustes do Sistema → Mesa e Dock → Mission Control** e conceda **Acessibilidade** e **Monitoramento de Entrada** na primeira abertura. Se o macOS pedir permissão para o instalador gerenciar os itens de início, permita ou ative **Start at Login** em **OmniWM → Settings → General → Startup**. As preferências ficam em `~/.config/omniwm/settings.luau` e os atalhos para abrir apps em `~/.config/omniwm/init.luau`. [Guia do OmniWM](https://omniwm.app/guides/quick-start/)
 
 Ao migrar uma instalação anterior, retire o AeroSpace dos itens de início e encerre o app se estiver aberto. Desative o serviço antigo de bordas com `launchctl disable "gui/$(id -u)/com.roberto.aerospace-borders"`. Se ainda estiver ativo, encerre-o com `aerospace-borders stop`. O Hammerspoon desta configuração exibe a lista antiga de atalhos e pode ser retirado dos itens de início.
 
