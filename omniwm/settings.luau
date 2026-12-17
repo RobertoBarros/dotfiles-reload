@@ -186,7 +186,7 @@ local settings: OmniWMSettings = {
         enabled = true,
         inactiveWindowDimming = {
             direction = "dark",
-            enabled = true,
+            enabled = false,
             strength = 0.05,
         },
         width = 3,
@@ -232,12 +232,12 @@ local settings: OmniWMSettings = {
         raiseOnMouseFocus = false,
     },
     gaps = {
-        fullscreenUsesOuterGaps = false,
+        fullscreenUsesOuterGaps = true,
         outer = {
-            bottom = 0,
-            left = 0,
-            right = 0,
-            top = 0,
+            bottom = 8,
+            left = 8,
+            right = 8,
+            top = 8,
         },
         size = 16,
     },
@@ -286,7 +286,9 @@ local settings: OmniWMSettings = {
     },
     hiddenBar = {
         enabled = true,
-        hiddenBundleIDs = {},
+        hiddenBundleIDs = {
+            "com.bitwarden.desktop",
+        },
         nativeMenuBundleIDs = {},
         rehideIntervalSeconds = 5,
     },
@@ -1326,7 +1328,7 @@ local settings: OmniWMSettings = {
             0.6666666666666666,
         },
         defaultContainerPrimarySpan = 0.5,
-        edgeGaps = true,
+        edgeGaps = false,
         edgePeekPercent = 0,
         fitToVisibleContainerCount = false,
         infiniteLoop = false,
@@ -1341,7 +1343,7 @@ local settings: OmniWMSettings = {
         showSharedEdgePreviews = false,
         shrinkToFit = false,
         singleWindowFit = "fill",
-        visibleContainerCount = 2,
+        visibleContainerCount = 1,
     },
     overview = {
         backdrop = {
@@ -1385,7 +1387,7 @@ local settings: OmniWMSettings = {
         heightPercent = 70,
         monitorMode = "mainMonitor",
         opacity = 1,
-        position = "top",
+        position = "bottom",
         provider = "ghostty",
         widthPercent = 50,
     },
