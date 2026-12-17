@@ -105,20 +105,15 @@ install_brew_pkgs() {
     brew install --cask herdr-app
   fi
   brew install --cask hyperkey
+  if is-at-least 12 "$macos_version"; then
+    brew install --cask macshot
+  else
+    log_warn "Skipping MacShot on macOS $macos_version (requires macOS 12 or later)"
+  fi
   if [[ "$mac_arch" == arm64 ]] && is-at-least 26 "$macos_version"; then
     brew install --cask omniwm
   else
     log_warn "Skipping OmniWM on macOS $macos_version ($mac_arch; requires macOS 26 or later on Apple silicon)"
-  fi
-  if is-at-least 26 "$macos_version"; then
-    brew install --cask thaw
-  else
-    log_warn "Skipping Thaw on macOS $macos_version (requires macOS 26 Tahoe or later)"
-  fi
-  if [[ "$mac_arch" == arm64 ]] && is-at-least 14 "$macos_version"; then
-    brew install --cask vorssaint
-  else
-    log_warn "Skipping Vorssaint on macOS $macos_version ($mac_arch; requires macOS 14 or later on Apple silicon)"
   fi
   log_ok "brew packages installed"
 }
