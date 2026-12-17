@@ -189,6 +189,7 @@ Os links mantêm o repositório como fonte das configurações. Alterações fei
 | `herdr-app/`                      | `~/.config/herdr-app`                                  |
 | `omniwm/settings.luau`             | `~/.config/omniwm/settings.luau`                         |
 | `omniwm/init.luau`                 | `~/.config/omniwm/init.luau`                             |
+| `omniwm/shell/shell.luau`          | `~/.config/omniwm/shell/shell.luau`                      |
 | `open_chrome_in_tab.sh`            | `~/.local/bin/open_chrome_in_tab`                        |
 | `gitconfig`                        | `~/.gitconfig`                                          |
 | `irbrc`                            | `~/.irbrc`                                              |

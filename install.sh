@@ -320,6 +320,7 @@ SYMLINKS=(
   "${DOTFILES_ROOT}/herdr-app:$HOME/.config/herdr-app"
   "${DOTFILES_ROOT}/omniwm/settings.luau:$HOME/.config/omniwm/settings.luau"
   "${DOTFILES_ROOT}/omniwm/init.luau:$HOME/.config/omniwm/init.luau"
+  "${DOTFILES_ROOT}/omniwm/shell/shell.luau:$HOME/.config/omniwm/shell/shell.luau"
   "${DOTFILES_ROOT}/open_chrome_in_tab.sh:$HOME/.local/bin/open_chrome_in_tab"
   "${DOTFILES_ROOT}/gitconfig:$HOME/.gitconfig"
   "${DOTFILES_ROOT}/irbrc:$HOME/.irbrc"
