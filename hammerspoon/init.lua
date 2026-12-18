@@ -24,43 +24,72 @@ local shortcutGroups = {
 
 local managementGroups = {
   {
-    title = "LAYOUT",
+    title = "WORKSPACES  ·  1–9 TAMBÉM NO NUMPAD",
     shortcuts = {
-      { key = ",", name = "Accordion" },
-      { key = "/", name = "Mosaico" },
-      { key = "= / -", name = "Redimensionar ±50" },
-      { key = "⇧= / ⇧-", name = "Redimensionar ±333" },
-      { key = "R", name = "Reorganizar árvore" },
-      { key = "↩", name = "Tela cheia" },
-      { key = "⇧F", name = "Flutuante / mosaico" },
+      { key = "⌥ 1–9", name = "Ir ao workspace" },
+      { key = "⌥⇧ 1–9", name = "Enviar janela ao workspace" },
+      { key = "⌃⌥ Tab", name = "Alternar com o workspace anterior" },
+      { key = "⌃⌥⇧ ↑ / ↓", name = "Janela → workspace acima / abaixo" },
+      { key = "⌃⌥⇧ PgUp / PgDn", name = "Coluna → workspace vizinho (Niri)" },
     },
   },
   {
     title = "JANELAS",
     shortcuts = {
-      { key = "↑ ↓ ← →", name = "Focar na direção" },
-      { key = "⇧ + setas", name = "Mover na direção" },
-      { key = "` / ⇧`", name = "Próxima / anterior do app" },
+      { key = "⌥ ← ↑ ↓ →", name = "Focar janela na direção" },
+      { key = "⌥⇧ ← ↑ ↓ →", name = "Mover janela na direção" },
+      { key = "⌥ Tab", name = "Focar a última janela usada" },
+      { key = "⌥ ↩", name = "Alternar tela cheia do OmniWM" },
+      { key = "⌥⇧ R", name = "Trazer janelas flutuantes à frente" },
+      { key = "⌥⌘ Z / ⌥⇧⌘ Z", name = "Desfazer / refazer" },
     },
   },
   {
-    title = "ESPAÇOS",
+    title = "MONITORES E OVERVIEW",
     shortcuts = {
-      { key = "F1…F10", name = "Ir ao espaço" },
-      { key = "CAPS F1…10", name = "Mover janela e ir" },
-      { key = "Tab", name = "Alternar espaços" },
-      { key = "⇧Tab", name = "Mover espaço ao monitor" },
-      { key = "N", name = "Mover janela ao vazio" },
-      { key = "⇧N", name = "Ir ao vazio" },
-      { key = "[ / ]", name = "Anterior / próximo" },
+      { key = "⌥⇧ Tab", name = "Mover workspace ao outro monitor" },
+      { key = "⌃⌘ Tab", name = "Focar o próximo monitor" },
+      { key = "⌃⌘ `", name = "Focar o último monitor ativo" },
+      { key = "⌥⇧ O", name = "Abrir / fechar o Overview" },
+    },
+  },
+  {
+    title = "COLUNAS NO NIRI",
+    shortcuts = {
+      { key = "⌃⌥ 1–9", name = "Focar coluna pelo número" },
+      { key = "⌥ Home / End", name = "Focar primeira / última coluna" },
+      { key = "⌃⌥ Home / End", name = "Mover coluna para início / fim" },
+      { key = "⌥ T", name = "Alternar abas da coluna" },
+      { key = "⌥⇧ F", name = "Alternar largura total" },
+      { key = "⌃⌥ F", name = "Expandir para a largura disponível" },
+    },
+  },
+  {
+    title = "LAYOUT E TAMANHO",
+    shortcuts = {
+      { key = "⌥⇧ L", name = "Alternar Niri / Dwindle" },
+      { key = "⌃⌥⇧ ← / →", name = "Mover coluna ou grupo" },
+      { key = "⌥ , / .", name = "Tamanho predefinido anterior / próximo" },
+      { key = "⌥ − / =", name = "Diminuir / aumentar largura (Niri)" },
+      { key = "⌥⇧ − / =", name = "Diminuir / aumentar altura (Niri)" },
+      { key = "⌃⌥ R", name = "Restaurar altura da janela (Niri)" },
+      { key = "⌥⇧ B", name = "Equilibrar tamanhos" },
+    },
+  },
+  {
+    title = "FERRAMENTAS DO OMNIWM",
+    shortcuts = {
+      { key = "⌃⌥ Espaço", name = "Abrir paleta de comandos" },
+      { key = "⌃⌥ M", name = "Abrir Menu Anywhere" },
+      { key = "⌥ `", name = "Abrir / fechar o terminal Quake" },
     },
   },
 }
 
 local function showOverlay()
   local screenFrame = hs.mouse.getCurrentScreen():frame()
-  local width = 1040
-  local height = 500
+  local width = 1120
+  local height = 570
 
   overlay = hs.canvas.new({
     x = screenFrame.x + (screenFrame.w - width) / 2,
@@ -81,7 +110,7 @@ local function showOverlay()
   }
   overlay[2] = {
     type = "text",
-    text = "Atalhos do AeroSpace",
+    text = "Atalhos do OmniWM",
     textColor = { white = 1 },
     textFont = ".AppleSystemUIFont",
     textSize = 20,
@@ -89,12 +118,12 @@ local function showOverlay()
   }
   overlay[3] = {
     type = "text",
-    text = "CAPS = ⌘⌥⌃",
+    text = "Caps + ?  ·  Segure para consultar",
     textAlignment = "right",
     textColor = { white = 0.68 },
     textFont = ".AppleSystemUIFont",
     textSize = 12,
-    frame = { x = width - 140 - 24, y = 24, w = 140, h = 18 },
+    frame = { x = width - 250 - 24, y = 24, w = 250, h = 18 },
   }
 
   local elementIndex = 4
@@ -176,8 +205,8 @@ local function showOverlay()
     table.insert(utilityShortcuts, shortcut)
   end
 
-  addAppRow("CHROME E WEB APPS", shortcutGroups.apps, 58)
-  addAppRow("FERRAMENTAS, MÍDIA E MENSAGENS", utilityShortcuts, 112)
+  addAppRow("CAPS + TECLA  ·  CHROME E WEB APPS", shortcutGroups.apps, 58)
+  addAppRow("CAPS + TECLA  ·  FERRAMENTAS, MÍDIA E MENSAGENS", utilityShortcuts, 112)
 
   addElement({
     type = "rectangle",
@@ -187,7 +216,7 @@ local function showOverlay()
   })
   addElement({
     type = "text",
-    text = "GERENCIAMENTO DE JANELAS",
+    text = "ATALHOS DO OMNIWM  ·  ⌥ OPTION  ·  ⌃ CONTROL  ·  ⇧ SHIFT  ·  ⌘ COMMAND",
     textColor = { white = 0.72 },
     textFont = ".AppleSystemUIFont",
     textSize = 10,
@@ -195,10 +224,15 @@ local function showOverlay()
   })
 
   local groupGap = 16
-  local groupWidth = (width - 48 - (groupGap * (#managementGroups - 1))) / #managementGroups
+  local columns = 3
+  local groupWidth = (width - 48 - groupGap * (columns - 1)) / columns
+  local keyWidth = 126
 
   for groupIndex, group in ipairs(managementGroups) do
-    local groupX = 24 + ((groupIndex - 1) * (groupWidth + groupGap))
+    local column = (groupIndex - 1) % columns
+    local row = math.floor((groupIndex - 1) / columns)
+    local groupX = 24 + column * (groupWidth + groupGap)
+    local groupY = 208 + row * 165
 
     addElement({
       type = "text",
@@ -206,27 +240,18 @@ local function showOverlay()
       textColor = { white = 0.82 },
       textFont = ".AppleSystemUIFont",
       textSize = 11,
-      frame = { x = groupX + 3, y = 210, w = groupWidth - 6, h = 18 },
+      frame = { x = groupX + 3, y = groupY, w = groupWidth - 6, h = 18 },
     })
 
-    if groupIndex > 1 then
-      addElement({
-        type = "rectangle",
-        action = "fill",
-        fillColor = { white = 1, alpha = 0.16 },
-        frame = { x = groupX - 8, y = 210, w = 1, h = 258 },
-      })
-    end
-
     for shortcutIndex, shortcut in ipairs(group.shortcuts) do
-      local rowY = 236 + ((shortcutIndex - 1) * 30)
+      local rowY = groupY + 22 + (shortcutIndex - 1) * 23
 
       addElement({
         type = "rectangle",
         action = "fill",
         fillColor = { white = 0.94, alpha = 1 },
         roundedRectRadii = { xRadius = 4, yRadius = 4 },
-        frame = { x = groupX, y = rowY, w = 100, h = 24 },
+        frame = { x = groupX, y = rowY, w = keyWidth, h = 19 },
       })
       addElement({
         type = "text",
@@ -234,16 +259,16 @@ local function showOverlay()
         textAlignment = "center",
         textColor = { white = 0.08 },
         textFont = "Menlo-Bold",
-        textSize = 14,
-        frame = { x = groupX, y = rowY + 2, w = 100, h = 20 },
+        textSize = 11,
+        frame = { x = groupX, y = rowY + 2, w = keyWidth, h = 16 },
       })
       addElement({
         type = "text",
         text = shortcut.name,
         textColor = { white = 0.72 },
         textFont = ".AppleSystemUIFont",
-        textSize = 12,
-        frame = { x = groupX + 108, y = rowY + 3, w = groupWidth - 108, h = 18 },
+        textSize = 11,
+        frame = { x = groupX + keyWidth + 8, y = rowY + 2, w = groupWidth - keyWidth - 8, h = 16 },
       })
     end
   end
