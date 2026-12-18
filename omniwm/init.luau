@@ -45,3 +45,22 @@ wm.keymap.set(modifiers .. "Shift+C", wm.act.launch({
 wm.keymap.set(modifiers .. "L", wm.act.launch({
     "/bin/sh", "-c", 'exec "$HOME/.local/bin/open_chrome_in_tab" localhost',
 }))
+
+wm.keymap.set("Option+Shift+Tab", function(ctx)
+    local monitors, workspaces = ctx.monitors, ctx.workspaces
+    if not ctx.workspace or not monitors or #monitors ~= 2 or not workspaces then
+        return
+    end
+
+    -- The configured monitors are side by side, and the snapshot is ordered left to right.
+    local left, right = monitors[1].id, monitors[2].id
+    for _, workspace in ipairs(workspaces) do
+        if workspace.name == ctx.workspace then
+            if workspace.monitor == left or workspace.monitor == right then
+                wm.dispatch("workspace", "move-to-monitor", { id = workspace.id },
+                    workspace.monitor == left and "right" or "left", { force = true })
+            end
+            return
+        end
+    end
+end, { reads = { "monitors", "workspaces" } })
