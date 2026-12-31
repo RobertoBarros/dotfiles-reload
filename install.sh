@@ -92,12 +92,10 @@ install_brew_pkgs() {
 
   section "Homebrew packages"
   brew install openssl libyaml pkg-config
-  brew install atuin eza yazi fzf lazygit
+  brew install atuin eza yazi lazygit
   brew install zsh-syntax-highlighting zsh-autosuggestions
   brew install --cask font-fira-code-nerd-font
   brew install --cask font-jetbrains-mono-nerd-font
-  brew install --cask wezterm
-  brew install --cask cmux
   if command -v herdr-core >/dev/null 2>&1 || [[ -x "$HOME/.local/bin/herdr-core" ||
     -d "/Applications/Herdr.app" || -d "$HOME/Applications/Herdr.app" ]]; then
     log_ok "Herdr already installed, skipping Homebrew cask"
@@ -309,8 +307,6 @@ SYMLINKS=(
   "${DOTFILES_ROOT}/visual-studio-code/settings.json:$HOME/Library/Application Support/Code/User/settings.json"
   "${DOTFILES_ROOT}/oh-my-zsh/zshrc.sh:$HOME/.zshrc"
   "${DOTFILES_ROOT}/oh-my-zsh/aliases.sh:$HOME/.aliases"
-  "${DOTFILES_ROOT}/wezterm/wezterm.lua:$HOME/.wezterm.lua"
-  "${DOTFILES_ROOT}/cmux/cmux.json:$HOME/.config/cmux/cmux.json"
   "${DOTFILES_ROOT}/ghostty/config:$HOME/.config/ghostty/config"
   "${DOTFILES_ROOT}/herdr-app:$HOME/.config/herdr-app"
   "${DOTFILES_ROOT}/omniwm/settings.luau:$HOME/.config/omniwm/settings.luau"
