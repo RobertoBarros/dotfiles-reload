@@ -54,7 +54,6 @@ $PATH"
 ##### 5) Configurações específicas de programas  ######################################
 export PATH="$HOME/.local/bin:$PATH"
 
-# source <(fzf --zsh) # Fuzzy finder for ctrl+r
 command -v atuin >/dev/null 2>&1 && eval "$(atuin init zsh --disable-up-arrow)"
 
 # Added by Antigravity IDE

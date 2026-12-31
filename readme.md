@@ -19,26 +19,6 @@ Estes são os atalhos de fábrica. Para ver ou mudar os atalhos ativos, abra **S
 | `Option+1` a `Option+9` | Alterna entre os workspaces |
 | `Option+Shift+O` | Abre a visão geral |
 
-### WezTerm
-
-| Atalho           | Ação                                 |
-| ---------------- | ------------------------------------ |
-| `Cmd+Option+←/→` | Alterna entre as abas                |
-| `Cmd+D`          | Divide o painel horizontalmente      |
-| `Cmd+Shift+D`    | Divide o painel verticalmente        |
-| `Shift+Setas`    | Move o foco entre os painéis         |
-| `Cmd+W`          | Fecha o painel atual sem confirmação |
-| `Cmd+K`          | Limpa o histórico e a área visível   |
-| `Cmd+F`          | Pesquisa no terminal                 |
-
-### cmux
-
-| Atalho              | Ação                                   |
-| ------------------- | -------------------------------------- |
-| `Cmd+Control+Setas` | Move o foco entre os painéis           |
-| `Cmd+Option+↑/↓`    | Alterna entre as abas da barra lateral |
-| `Cmd+Option+←/→`    | Alterna entre as superfícies           |
-
 ## O que o instalador faz
 
 Ao executar [`install.sh`](install.sh), o script:
@@ -59,10 +39,9 @@ Ao executar [`install.sh`](install.sh), o script:
 | Grupo                      | Software                                         | Objetivo                                                                               |
 | -------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
 | Dependências de compilação | `openssl`, `libyaml`, `pkg-config`               | Bibliotecas e metadados usados na compilação de runtimes e pacotes, especialmente Ruby |
-| Terminal e navegação       | `eza`, `yazi`, `fzf`                             | Listagem moderna de arquivos, gerenciador de arquivos no terminal e busca interativa   |
+| Terminal e navegação       | `atuin`, `eza`, `yazi`                           | Histórico interativo no shell, listagem moderna de arquivos e gerenciador no terminal  |
 | Git                        | `lazygit`                                        | Interface de terminal para operações do Git                                            |
 | Zsh                        | `zsh-syntax-highlighting`, `zsh-autosuggestions` | Destaque de comandos e sugestões baseadas no histórico                                 |
-| Terminais                  | WezTerm e cmux                                   | Emuladores/ambientes de terminal configurados pelo repositório                         |
 | Terminais e agentes         | Herdr                                            | Aplicativo desktop para terminais e agentes de programação                            |
 | Gerenciamento de janelas   | OmniWM                                        | Organização automática das janelas em layouts e workspaces                             |
 | Atalhos                    | Hyperkey                                         | Transforma uma tecla em `Cmd + Option + Control` para uso em atalhos personalizados  |
@@ -182,8 +161,6 @@ Os links mantêm o repositório como fonte das configurações. Alterações fei
 | `visual-studio-code/settings.json` | `~/Library/Application Support/Code/User/settings.json` |
 | `oh-my-zsh/zshrc.sh`               | `~/.zshrc`                                              |
 | `oh-my-zsh/aliases.sh`             | `~/.aliases`                                            |
-| `wezterm/wezterm.lua`              | `~/.wezterm.lua`                                        |
-| `cmux/cmux.json`                   | `~/.config/cmux/cmux.json`                              |
 | `ghostty/config`                   | `~/.config/ghostty/config`                              |
 | `herdr-app/`                      | `~/.config/herdr-app`                                  |
 | `omniwm/settings.luau`             | `~/.config/omniwm/settings.luau`                         |
@@ -219,26 +196,23 @@ O script reduz ou desativa animações globais, do Dock e do Finder, ativa a red
 
 ### Shell e produtividade
 
-O Zsh é configurado com Oh My Zsh, ativação automática do Mise, busca de histórico por prefixo, integração do `fzf` e aliases para Git, `eza`, `yazi`, servidor HTTP local e tarefas comuns de desenvolvimento.
+O Zsh é configurado com Oh My Zsh, ativação automática do Mise, busca de histórico por prefixo, integração do `atuin` e aliases para Git, `eza`, `yazi`, servidor HTTP local e tarefas comuns de desenvolvimento.
 
 ### Gerenciamento de janelas
 
 O OmniWM requer macOS 26 ou mais recente em Apple Silicon. Mantenha **Monitores têm Spaces separados** ativo em **Ajustes do Sistema → Mesa e Dock → Mission Control** e conceda **Acessibilidade** e **Monitoramento de Entrada** na primeira abertura. Se o macOS pedir permissão para o instalador gerenciar os itens de início, permita ou ative **Start at Login** em **OmniWM → Settings → General → Startup**. As preferências ficam em `~/.config/omniwm/settings.luau` e os atalhos para abrir apps em `~/.config/omniwm/init.luau`. [Guia do OmniWM](https://omniwm.app/guides/quick-start/)
 
-Ao migrar uma instalação anterior, retire o AeroSpace dos itens de início e encerre o app se estiver aberto. Desative o serviço antigo de bordas com `launchctl disable "gui/$(id -u)/com.roberto.aerospace-borders"`. Se ainda estiver ativo, encerre-o com `aerospace-borders stop`. Para usar um numpad separado com o OmniWM, mantenha o Hammerspoon nos itens de início. Pressione `Option` com um número de 1 a 9 para trocar de workspace e `Option+Shift` com o número para mover a janela focada.
+Para usar um numpad separado com o OmniWM, mantenha o Hammerspoon nos itens de início. Pressione `Option` com um número de 1 a 9 para trocar de workspace e `Option+Shift` com o número para mover a janela focada.
 
 ## Estrutura do repositório
 
 ```text
 .
-├── aerospace/           # Configuração e scripts do AeroSpace para referência
-├── cmux/                # Atalhos do cmux
 ├── ghostty/             # Tema e preferências do Ghostty
 ├── oh-my-zsh/           # Zsh, plugins, variáveis e aliases
 ├── omniwm/              # Preferências e atalhos do OmniWM
 ├── ssh/                 # Configuração do cliente SSH
 ├── visual-studio-code/  # Settings, perfil alternativo e extensões
-├── wezterm/             # Tema, fonte, panes e atalhos do WezTerm
 ├── gitconfig            # Preferências e aliases globais do Git
 └── install.sh           # Provisionamento do ambiente
 ```

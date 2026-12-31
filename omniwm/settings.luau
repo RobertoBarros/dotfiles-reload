@@ -88,12 +88,6 @@ local settings: OmniWMSettings = {
         {
             assignToWorkspace = "2",
             assignToWorkspaceForAllWindows = true,
-            bundleId = "com.cmuxterm.app",
-            id = "42FD956B-6BC5-4398-A427-D8EB45AAFD62",
-        },
-        {
-            assignToWorkspace = "2",
-            assignToWorkspaceForAllWindows = true,
             bundleId = "dev.herdr.app",
             id = "BECF7996-9C38-4517-AE29-D3FF979017F6",
         },
@@ -102,12 +96,6 @@ local settings: OmniWMSettings = {
             assignToWorkspaceForAllWindows = true,
             bundleId = "com.apple.Terminal",
             id = "42148D11-768B-4919-A2DF-D302EF3AD15D",
-        },
-        {
-            assignToWorkspace = "2",
-            assignToWorkspaceForAllWindows = true,
-            bundleId = "com.github.wez.wezterm",
-            id = "58EE9AF3-5332-4EEF-9B28-029EB72041BD",
         },
         {
             assignToWorkspace = "3",

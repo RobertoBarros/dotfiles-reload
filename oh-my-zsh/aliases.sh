@@ -22,11 +22,6 @@ alias aseprite='open -a Aseprite'
 alias vsconf="$HOME/code/dotfiles-reload/visual-studio-code/switch_vscode_config.sh"
 alias sandbox="$HOME/code/dotfiles-reload/sandbox"
 
-# Muda o título da tab do WezTerm
-tab() {
-  wezterm cli set-tab-title "$*"
-}
-
 # Terminate all connections to the current Rails database
 dbkill() {
   local dbname

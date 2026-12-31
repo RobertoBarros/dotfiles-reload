@@ -4,15 +4,6 @@ case "$1" in
   localhost)
     URL="http://localhost:3000"
     ;;
-  youtube)
-    URL="https://www.youtube.com"
-    ;;
-  gmail)
-    URL="https://mail.google.com"
-    ;;
-  chatgpt)
-    URL="https://chatgpt.com/"
-    ;;
   *)
     echo "Alias '$1' not found."
     exit 1
