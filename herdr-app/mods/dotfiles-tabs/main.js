@@ -185,11 +185,7 @@ export default class Tabs extends View {
       if (active >= 0) this.scroll.scroll_to_item(active);
     }
     const panel = findNode(root, "panel"), body = findNode(root, "panel-body");
-    const bodyPanels = body?.children.map(child => child.id) ?? [];
-    const workspacePanels = shared("workspace.panels") ?? ["files", "changes"];
-    const enabled = bodyPanels.length
-      ? bodyPanels.filter(id => id === "pull-requests" || workspacePanels.includes(id))
-      : workspacePanels;
+    const enabled = body?.children.map(child => child.id) ?? [];
     const windows = w?.platform === "windows";
     const rowWidth = (this.rowWidth ?? Infinity) / settings().zoom;
     const captions = w?.buttons ? 3 * (windows ? 28 : 22) + 2 * 8 + 16 : 0;
